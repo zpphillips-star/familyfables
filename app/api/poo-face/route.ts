@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const FAL_KEY = process.env.FAL_API_KEY || 'ad7875c7-51ef-40ab-a760-6363ce38a850:c04c7d353048e834f1bd5fbb32477df5';
+const FAL_KEY = process.env.FAL_API_KEY || '';
 
 // flux/dev/image-to-image — robust, no content filter, accepts uploaded CDN URLs
 const FAL_MODEL = 'fal-ai/flux/dev/image-to-image';
@@ -52,6 +52,9 @@ async function uploadImageToFal(base64: string): Promise<string | null> {
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
+  if (!FAL_KEY) {
+    return NextResponse.json({ error: "Face maker is not set up yet." }, { status: 503 });
+  }
   let imageBase64: string;
   try {
     const body = await req.json();
@@ -119,6 +122,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+  if (!FAL_KEY) {
+    return NextResponse.json({ error: "Face maker is not set up yet." }, { status: 503 });
+  }
   const requestId = req.nextUrl.searchParams.get('id');
   if (!requestId) return NextResponse.json({ error: 'Missing id' }, { status: 400 });
 
