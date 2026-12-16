@@ -54,6 +54,7 @@ const navLinks = [
   { href: "/", label: "home" },
   { href: "/about", label: "about us" },
   { href: "/blog", label: "blog" },
+  { href: "/order", label: "signed books" },
 ];
 
 export default function Navbar() {
