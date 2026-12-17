@@ -7,6 +7,67 @@ import { getStoredEvents, AnalyticsEvent } from '@/lib/analytics';
 // ── Types ──────────────────────────────────────────────────────────────────────
 type TimeRange = 'today' | 'week' | 'month';
 
+interface ShopOrder {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  items: { slug: string; title: string; qty: number }[];
+  sign_to: string | null;
+  delivery: string;
+  ship_address: string | null;
+  notes: string | null;
+  status: string;
+  created_at: string;
+}
+
+interface ShopData {
+  orders: ShopOrder[];
+  subscriberCount: number | null;
+  configured: boolean;
+}
+
+function ShopPanel({ data }: { data: ShopData }) {
+  return (
+    <div style={{ padding: '24px 32px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+      <h2 style={{ fontFamily: "'Concert One', cursive", fontSize: 22, margin: '0 0 8px' }}>✍️ Signed-copy orders and email signups</h2>
+      {!data.configured ? (
+        <p style={{ color: '#fbbf24', fontSize: 14 }}>
+          Supabase isn't connected yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel to start saving orders and signups.
+        </p>
+      ) : (
+        <>
+          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 14, margin: '0 0 16px' }}>
+            {data.subscriberCount ?? 0} email signups · {data.orders.length} recent orders
+          </p>
+          {data.orders.length === 0 ? (
+            <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: 14 }}>No orders yet.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {data.orders.map(o => (
+                <div key={o.id} style={{ background: 'rgba(255,255,255,0.05)', borderRadius: 12, padding: '12px 16px', fontSize: 14 }}>
+                  <div style={{ fontWeight: 700 }}>
+                    {o.name} · {o.email}{o.phone ? ` · ${o.phone}` : ''}
+                    <span style={{ float: 'right', color: 'rgba(255,255,255,0.45)', fontWeight: 400 }}>
+                      {new Date(o.created_at).toLocaleString()}
+                    </span>
+                  </div>
+                  <div>{o.items.map(i => `${i.qty} × ${i.title}`).join(', ')}</div>
+                  <div style={{ color: 'rgba(255,255,255,0.6)' }}>
+                    {o.delivery === 'ship' ? `Ship to: ${o.ship_address}` : 'Porch pickup'}
+                    {o.sign_to ? ` · Sign to: ${o.sign_to}` : ''}
+                    {o.notes ? ` · Notes: ${o.notes}` : ''}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
 interface BookStats {
   slug: string;
   starts: number;
@@ -138,6 +199,7 @@ export default function DashboardPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [shopData, setShopData] = useState<ShopData | null>(null);
   const [events, setEvents] = useState<AnalyticsEvent[]>([]);
   const [timeRange, setTimeRange] = useState<TimeRange>('week');
 
@@ -146,11 +208,18 @@ export default function DashboardPage() {
     setEvents(getStoredEvents());
   }, []);
 
-  // Password check
-  const handleLogin = () => {
-    if (password === 'familyfables2024') {
+  // Password check happens on the server (DASHBOARD_PASSWORD env var)
+  const handleLogin = async () => {
+    const res = await fetch('/api/dashboard', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+    }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : {};
+    if (res?.ok && data.ok) {
       setAuthenticated(true);
       setPasswordError('');
+      setShopData({ orders: data.orders || [], subscriberCount: data.subscriberCount ?? null, configured: !!data.configured });
     } else {
       setPasswordError('Incorrect password. Try again.');
     }
@@ -288,6 +357,7 @@ export default function DashboardPage() {
       color: '#fff',
       fontFamily: "'Open Sans', sans-serif",
     }}>
+      {shopData && <ShopPanel data={shopData} />}
       {/* Header */}
       <div style={{
         background: 'linear-gradient(135deg, #0d0620 0%, #1a0a36 100%)',

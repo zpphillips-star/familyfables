@@ -7,6 +7,7 @@ import AdventureLand, { AdventureLandProps, WaveSeam } from "@/components/Advent
 import AdventurePath from "@/components/AdventurePath";
 
 import { AMAZON_STORE_URL } from "@/lib/books";
+import NewsletterSection from "@/components/NewsletterSection";
 
 // ── Scroll indicator ─────────────────────────────────────────────────────────
 function ScrollIndicator() {
@@ -849,6 +850,8 @@ export default function AdventurelandPage() {
           </a>
         </div>
       </section>
+
+      <NewsletterSection />
 
       </div>{/* end adventure-map-wrapper */}
 

@@ -358,7 +358,7 @@ export default function AboutPage() {
               {
                 emoji: "🚀",
                 title: "Growing the Catalog",
-                desc: "Eight beloved books and counting — each one crafted to bring smiles to children and families everywhere.",
+                desc: "Twelve beloved books and counting — each one crafted to bring smiles to children and families everywhere.",
                 color: "#E86BB5",
               },
             ].map((step, i) => (

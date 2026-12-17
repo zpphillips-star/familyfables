@@ -939,6 +939,9 @@ export default async function BookPage({
                   <AmazonButton bookSlug={slug} bookTitle={book.title} href={amazonUrl} className="book-cta-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 32px", borderRadius: 50, backgroundColor: "#ff9c1a", color: "#fff", fontWeight: 900, fontSize: 17, textDecoration: "none", boxShadow: "0 6px 24px rgba(255,156,26,0.5)", fontFamily: "var(--font-catamaran), 'Catamaran', sans-serif", transition: "transform 0.2s ease, box-shadow 0.2s ease", whiteSpace: "nowrap" }}>
                     Get {book.title} on Amazon →
                   </AmazonButton>
+                  <Link href={`/order?book=${book.slug}`} className="book-cta-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 32px", borderRadius: 50, backgroundColor: "#007d68", color: "#fff", fontWeight: 900, fontSize: 17, textDecoration: "none", boxShadow: "0 6px 24px rgba(0,125,104,0.45)", fontFamily: "var(--font-catamaran), 'Catamaran', sans-serif", whiteSpace: "nowrap" }}>
+                    ✍️ Get a signed copy
+                  </Link>
                   <a href="/" className="book-cta-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 28px", borderRadius: 50, backgroundColor: "rgba(255,255,255,0.15)", color: "#fff", fontWeight: 700, fontSize: 16, textDecoration: "none", border: "2px solid rgba(255,255,255,0.5)", backdropFilter: "blur(4px)", fontFamily: "var(--font-catamaran), 'Catamaran', sans-serif", transition: "transform 0.2s ease, box-shadow 0.2s ease", whiteSpace: "nowrap" }}>
                     ← Go Home
                   </a>
@@ -1021,7 +1024,7 @@ export default async function BookPage({
               fontFamily: "var(--font-open-sans), 'Open Sans', sans-serif",
             }}
           >
-            Get your copy on Amazon and bring {book.landName} home with you. 🌟
+            Get a signed copy from the author, or grab it on Amazon, and bring {book.landName} home with you. 🌟
           </p>
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
@@ -1048,6 +1051,27 @@ export default async function BookPage({
             >
               Get {book.title} on Amazon →
             </AmazonButton>
+
+            <Link
+              href={`/order?book=${book.slug}`}
+              className="book-cta-btn"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "14px 32px",
+                borderRadius: 50,
+                backgroundColor: "#007d68",
+                color: "#fff",
+                fontWeight: 900,
+                fontSize: 17,
+                textDecoration: "none",
+                boxShadow: "0 6px 24px rgba(0,125,104,0.45)",
+                fontFamily: "var(--font-catamaran), 'Catamaran', sans-serif",
+              }}
+            >
+              ✍️ Get a signed copy
+            </Link>
 
             <Link
               href="/"
